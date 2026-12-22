@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05030f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="BABY · 星河心动 —— 把一整个宇宙的浪漫，都送给特别的你。">
+<title>BABY · 星河心动</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="c"></canvas>
+  <div id="vignette"></div>
+  <div id="loading"><div class="spinner"></div><div>星海加载中…</div></div>
+  <div id="ui">
+    <div id="cover">
+      <div class="eyebrow">BABY</div>
+      <div class="title">星河心动</div>
+      <div class="title-sub">STAR RIVER · A LOVE LETTER</div>
+      <button id="startBtn" class="glass" type="button">开启一场心动</button>
+      <div class="cover-hint">轻触开启 · 音乐将轻轻响起</div>
+    </div>
+    <div class="line" id="ln1">宇宙很大，星星很多。</div>
+    <div class="line" id="ln2">但有一颗星星，对我来说特别特别重要。</div>
+    <div class="line" id="ln3">想把所有温柔和偏爱，都留给你。</div>
+    <div class="line" id="ln4">你是我最喜欢的小朋友。</div>
+    <div id="finalBack"></div>
+    <div id="finalText">宝宝好喜欢你 ❤️</div>
+    <div id="hints">单指旋转 · 双指缩放 · 长按聚集 · 轻触绽放</div>
+    <div id="topbar">
+      <input id="vol" class="vol" type="range" min="0" max="100" value="62" aria-label="音量">
+      <button id="musicBtn" class="icon-btn" type="button" title="音乐" aria-label="音乐">♪</button>
+      <button id="fsBtn" class="icon-btn" type="button" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button id="replayBtn" class="icon-btn hide" type="button" title="重新播放" aria-label="重新播放">↻</button>
+    </div>
+    <div id="touchRing"></div>
+  </div>
+  <div id="ctxNote">画面已暂停，正在自动恢复…</div>
+  <div id="toast"></div>
+  <div id="fatal"></div>
+</div>
+<script>
+  (function () {
+    function failText(t) {
+      var l = document.getElementById('loading');
+      if (l && !l.classList.contains('hide')) {
+        l.innerHTML = '<div style="padding:24px;text-align:center;line-height:2;letter-spacing:.12em">' + t + '<br><a href="javascript:location.reload()" style="color:#ffb6e1;margin-top:10px;display:inline-block;text-decoration:underline">点这里刷新重试</a></div>';
+      }
+    }
+    window.addEventListener('error', function () { failText('星海加载遇到问题'); });
+    window.__babyScriptError = function () { failText('核心脚本 js/app.js 加载失败，请检查网络后刷新重试'); };
+    setTimeout(function () {
+      var l = document.getElementById('loading');
+      if (l && !l.classList.contains('hide')) {
+        var d = document.createElement('div');
+        d.style.cssText = 'font-size:12px;letter-spacing:.08em;opacity:.75;margin-top:6px';
+        d.innerHTML = '网络较慢，正在努力加载… <a href="javascript:location.reload()" style="color:#ffb6e1">刷新</a>';
+        l.appendChild(d);
+      }
+    }, 8000);
+  })();
+</script>
+<script src="js/app.js" onerror="window.__babyScriptError && window.__babyScriptError()"></script>
+</body>
+</html>
